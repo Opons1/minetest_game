@@ -2563,6 +2563,13 @@ local default_bookshelf_def = {
 			return stack:get_count()
 		end
 	end,
+	allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+		if core.is_protected(pos, player) then
+			return 0
+		else
+			return stack:get_count()
+		end
+	end,
 	on_metadata_inventory_put = function(pos)
 		update_bookshelf(pos)
 	end,
